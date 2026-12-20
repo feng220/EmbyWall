@@ -26,7 +26,7 @@
 ```bash
 git clone https://github.com/feng220/EmbyWall.git
 cd EmbyWall
-./Scripts/build-app.sh --install
+bash Scripts/build-app.sh --install
 ```
 
 产物在 `build/EmbyWall.app`，`--install` 会同时装到 `/Applications`。应用用 ad-hoc 签名，首次打开若被 Gatekeeper 拦，右键「打开」即可。
@@ -44,7 +44,7 @@ swift build -c release
 `Scripts/build-app.sh` 会在纯 CLT 环境下自动回退到 26.x SDK 规避此问题。也可以手动指定：
 
 ```bash
-EMBYWALL_SDK=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk ./Scripts/build-app.sh
+EMBYWALL_SDK=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk bash Scripts/build-app.sh
 ```
 
 注意 `swift build -Xswiftc -sdk ...` 是无效的，SwiftPM 会覆盖该参数，必须用 `SDKROOT` 环境变量。
